@@ -34,7 +34,7 @@ jobs:
         with:
           persist-credentials: false
       # Renovate 44 は Node 24 を要求する（package.json の engines）。
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
       # 設定ファイルは renovate.json に揃え、検証の経路を 1 つにする。他の名前を素通しすると、
