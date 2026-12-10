@@ -77,22 +77,17 @@ jobs:
 
   # main の ruleset で必須にするステータス チェックは、このジョブだけにする。ジョブを足すたびに
   # ruleset を直さずに済むよう、他のジョブの結果をここに集約する。
-  # ジョブを足したら needs にも足す。足し忘れると、そのジョブは失敗してもマージを止めない。
+  # ジョブを足したら needs にも足す。足し忘れると ci-passed action が失敗する。
   ci-passed:
     # 依存するジョブが失敗すると、既定ではこのジョブは skipped になる。skipped は必須チェックを
-    # 通ってしまうので、always() で必ず実行して、ここで失敗させる。
+    # 通ってしまうので、always() で必ず実行して、action で失敗させる。
     if: always()
     needs: [renovate-config, actions-lock, shellcheck]
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      # action がこのワークフローのファイルを API で読むのに使う。
+      contents: read
     steps:
-      - name: Check the results of all jobs
-        env:
-          NEEDS: ${{ toJSON(needs) }}
-        run: |
-          set -euo pipefail
-          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"${NEEDS}"
-          if ! jq -e 'all(.[]; .result == "success")' <<<"${NEEDS}" >/dev/null; then
-            echo "::error::Not all jobs succeeded." >&2
-            exit 1
-          fi
+      - uses: aetos382/actions/ci-passed@v1.0.0
+        with:
+          needs: ${{ toJSON(needs) }}
