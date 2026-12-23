@@ -6,6 +6,7 @@
     "Lock file maintenance runs weekly (from config:best-practices) and is not held back by the missing release timestamp",
     "Digest updates are not held back by the missing release timestamp either",
     "Vulnerability fixes are labeled `security` and follow the same automerge rules as other updates",
+    "Renovate merges pull requests by itself after the checks pass (platformAutomerge is off), because GitHub's auto-merge waits only for required checks and merges immediately when a repository has none",
     "Minor and patch updates of the Renovate CLI (npm package `renovate`) are automerged when its version is marked with a `# renovate:` comment",
     "`_VERSION` variables in Dockerfiles and GitHub Actions files are updated when marked with a `# renovate:` comment",
     "`constraints.ghActionsLock` in renovate.json is updated as the gh-actions-lock extension is released"
@@ -21,6 +22,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "minimumReleaseAge": "3 days",
+  "platformAutomerge": false,
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "osvVulnerabilitySummary": "all"

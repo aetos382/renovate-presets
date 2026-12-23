@@ -26,6 +26,8 @@ preset はこのリポジトリのデフォルト ブランチから読み込ま
 
 すべてのリポジトリで使う基本の設定。
 
+automerge では、GitHub の自動マージ機能を使わず、CI の成功を確かめてから Renovate がマージする（`platformAutomerge` を `false` にする）。GitHub の自動マージ機能は必須のステータス チェックしか待たないので、必須のチェックがないリポジトリでは、CI の結果を待たずにマージされるためである。
+
 Dockerfile の `ENV` / `ARG` で宣言した `XXX_VERSION` と、GitHub Actions のワークフローや `action.yml` の `XXX_VERSION: ...` というキーは、直前の行に `# renovate:` コメントを書くと Renovate が更新する（Renovate 組み込みの `customManagers:dockerfileVersions` と `customManagers:githubActionsVersions`）。コメントには `datasource` と `depName` に続けて、必要に応じて `packageName`、`versioning`、`extractVersion`、`registryUrl` をこの順で書ける。
 
 ```dockerfile
@@ -83,6 +85,8 @@ SHELLCHECK_VERSION='v0.11.0'
 .NET のリポジトリで使う設定。
 
 `global.json` の SDK のバージョンと devcontainer の dotnet feature の `version` をそろえて更新する。ただし `version` が `10.0.100` のように 3 つの部分からなるバージョン番号でない場合（`lts` や `10.0` など）は対象外になる。
+
+Roslyn のパッケージ（`Microsoft.CodeAnalysis.*`。テスト用の `Microsoft.CodeAnalysis.*Testing*` を除く）は、ほかの .NET のパッケージとは別のプル リクエストで更新し、automerge しない。アナライザーとソース ジェネレーターは、.NET SDK のコンパイラーより新しい Roslyn を参照していると読み込まれず（CS9057）、Roslyn のパッケージは、それを含む .NET SDK より先に公開されるためである。.NET SDK のコンパイラーが追い付いてからマージする。
 
 ## リポジトリ固有のルールを足すときの注意
 
