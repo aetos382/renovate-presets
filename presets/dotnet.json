@@ -10,6 +10,13 @@
       "description": "Auto-merge NuGet minor/patch (safety is gated by CI)"
     },
     {
+      "matchDatasources": ["nuget"],
+      "matchDepNames": ["Microsoft.CodeAnalysis.*", "!Microsoft.CodeAnalysis.*Testing*"],
+      "groupName": "Roslyn",
+      "automerge": false,
+      "description": "Update Roslyn separately from the dotnet monorepo and merge it manually. The compiler cannot load analyzers and source generators that reference a Roslyn newer than itself, and Roslyn packages are released ahead of the compiler in the .NET SDK. The testing packages are versioned separately and are not affected"
+    },
+    {
       "matchDepNames": [
         "Microsoft.NETFramework.ReferenceAssemblies",
         "System.Memory",
