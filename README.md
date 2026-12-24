@@ -120,7 +120,7 @@ preset と同じく、`@main` で参照する。gh-actions-lock は job の `use
 
 ## このリポジトリの開発
 
-コミット時に動く pre-commit フック（main への直接コミットの防止、ワークフローと `actions.lock` の対応の検証）は、Git 2.54 で導入された Config-based hooks として `.gitconfig` に定義している。devcontainer では `.devcontainer/on-create.sh` が `.git/config` に `include.path=../.gitconfig` を追加し、フックが有効になったことを確かめる。devcontainer の外では `git config set --append --local include.path ../.gitconfig` を手で実行する。
+コミット時に動く pre-commit フック（main への直接コミットの防止）は、Git 2.54 で導入された Config-based hooks として `.gitconfig` に定義している。devcontainer では `.devcontainer/on-create.sh` が `.git/config` に `include.path=../.gitconfig` を追加し、フックが有効になったことを確かめる。devcontainer の外では `git config set --append --local include.path ../.gitconfig` を手で実行する。
 
 次の場合にはフックが動かない。コミット時に警告は出ない（devcontainer では、1 つめは `on-create.sh` が作成時に検出する）。
 
