@@ -88,6 +88,17 @@ SHELLCHECK_VERSION='v0.11.0'
 
 Roslyn のパッケージ（`Microsoft.CodeAnalysis.*`。テスト用の `Microsoft.CodeAnalysis.*Testing*` を除く）は、ほかの .NET のパッケージとは別のプル リクエストで更新し、automerge しない。アナライザーとソース ジェネレーターは、.NET SDK のコンパイラーより新しい Roslyn を参照していると読み込まれず（CS9057）、Roslyn のパッケージは、それを含む .NET SDK より先に公開されるためである。.NET SDK のコンパイラーが追い付いてからマージする。
 
+### `github>aetos382/renovate-presets//presets/first-party`（[presets/first-party.json](presets/first-party.json)）
+
+aetos382 が公開しているパッケージと GitHub Actions の設定。`presets/default` が読み込むので、リポジトリの `renovate.json` には書かない。
+
+自作のものは、公開から 3 日の待機期間を置かずに更新する。待機期間は、侵害されたバージョンをほかの利用者が見つけるのを待つためのものだが、自作のものにはほかの利用者の目が入らず、待っても効果がないためである。minor と patch の更新は、CI が成功すれば automerge する（NuGet のパッケージの automerge は `presets/dotnet` の設定による）。
+
+- NuGet のパッケージは、ID を 1 つずつ書く。nuget.org で `Aetos.` の接頭辞を予約していないので、同じ接頭辞のパッケージをほかの人も公開できるためである。ほかのリポジトリから参照するパッケージを新しく公開したら、ここに足す。
+- GitHub Actions は `aetos382/**` で指定する。
+
+devcontainer の features は Renovate で更新していないので、この preset の対象ではない。
+
 ## リポジトリ固有のルールを足すときの注意
 
 Renovate は、preset の `packageRules` の後にリポジトリ側の `packageRules` を並べる。後のルールが優先されるため、`presets/default.json` の「major は automerge しない」ルールは、リポジトリ側のルールで上書きされることがある。

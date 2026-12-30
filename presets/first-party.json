@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Rules for the packages and GitHub Actions that aetos382 publishes. Included in the default preset",
+  "packageRules": [
+    {
+      "matchDatasources": ["nuget"],
+      "matchPackageNames": [
+        "Aetos.Build.Sdk",
+        "Aetos.CSharpPolyfills",
+        "Aetos.ResxSourceGenerator"
+      ],
+      "minimumReleaseAge": null,
+      "description": "Don't wait for aetos382's own NuGet packages. The packages are listed one by one, because the `Aetos.` prefix is not reserved on nuget.org and anyone can publish a package with it"
+    },
+    {
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["aetos382/**"],
+      "minimumReleaseAge": null,
+      "description": "Don't wait for aetos382's own GitHub Actions"
+    },
+    {
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["aetos382/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true,
+      "description": "Auto-merge minor/patch/pin/digest updates for aetos382's own GitHub Actions"
+    }
+  ]
+}

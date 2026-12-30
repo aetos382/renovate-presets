@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "Base configuration shared by aetos382's repositories",
-    "Updates wait 3 days after release (minimumReleaseAge), except pins and vulnerability fixes",
+    "Updates wait 3 days after release (minimumReleaseAge), except pins, vulnerability fixes, and aetos382's own packages and actions (presets/first-party)",
     "Lock file maintenance runs weekly (from config:best-practices) and is not held back by the missing release timestamp",
     "Digest updates are not held back by the missing release timestamp either",
     "Vulnerability fixes are labeled `security` and follow the same automerge rules as other updates",
@@ -18,7 +18,8 @@
     "helpers:pinGitHubActionDigestsToSemver",
     "security:openssf-scorecard",
     "customManagers:dockerfileVersions",
-    "customManagers:githubActionsVersions"
+    "customManagers:githubActionsVersions",
+    "github>aetos382/renovate-presets//presets/first-party"
   ],
   "timezone": "Asia/Tokyo",
   "minimumReleaseAge": "3 days",
